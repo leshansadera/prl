@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineer Leshan Sadera - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --accent: #ffd700;
+            --accent-hover: #ffed4e;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.2);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.03);
+            --text-primary: #f8f9fa;
+            --text-secondary: #b8b9ba;
+            --accent: #00d4ff;
+            --accent-hover: #00f0ff;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.15);
+            --shadow: rgba(0, 0, 0, 0.5);
+            --gradient-1: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            --gradient-2: linear-gradient(135deg, #434343 0%, #000000 100%);
+            --gradient-3: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-4: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: -1;
+        }
+
+        header {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.3s;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links.active a {
+            color: #ff6b35;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(255, 107, 53, 0.15);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            border: 2px solid #ff6b35;
+        }
+
+        .nav-links.active a:hover {
+            color: #ff8c42;
+            background: rgba(255, 107, 53, 0.25);
+            border-color: #ff8c42;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            transition: 0.3s;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .profile-picture {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.4);
+            border: 5px solid var(--border);
+            overflow: hidden;
+            position: relative;
+            animation: profilePulse 3s ease-in-out infinite;
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes profilePulse {
+            0%, 100% { 
+                box-shadow: 0 8px 32px rgba(255, 215, 0, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 12px 40px rgba(255, 215, 0, 0.6);
+                transform: scale(1.02);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-intro {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px var(--shadow);
+            margin-bottom: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--shadow);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 40px var(--shadow);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient-3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-img::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tool-tag {
+            background-color: var(--bg-secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .social-icon:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--gradient-2);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.3s;
+        }
+
+        .video-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient-4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        footer {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            box-shadow: 0 -2px 20px var(--shadow);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                background-color: var(--card-bg);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px var(--shadow);
+                padding: 2rem;
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">LS</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('skills')">Skills</a></li>
+                <li><a href="#" onclick="showPage('projects')">Projects</a></li>
+                <li><a href="#" onclick="showPage('cv')">CV</a></li>
+                <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+                <li><a href="#" onclick="showPage('videos')">Videos</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()">🌓</button></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <div class="profile-picture">
+                    <!-- ADD YOUR PROFILE PICTURE HERE -->
+                    <!-- Replace the line below with: <img src="your-image-path.jpg" alt="Engineer Leshan Sadera"> -->
+                  <img src="pr.jpeg" alt="Engineer Leshan Sadera">
+                </div>
+                <h1>ENGINEER LESHAN SADERA</h1>
+                <h2>Electrical Engineer & Aspiring Software Developer</h2>
+                <p class="hero-intro">
+                    Welcome to my digital space! I'm a passionate electrical engineer with a growing expertise in programming and software development. I bridge the gap between hardware and software, creating innovative solutions that power the future. With a strong foundation in electrical systems and a keen interest in coding, I'm constantly exploring new technologies and pushing the boundaries of what's possible.
+                </p>
+                <p class="hero-intro">
+                    <strong>What I Do:</strong> I specialize in electrical engineering while actively developing my skills in modern programming languages including Python, JavaScript, C++, and more. From circuit design to web development, from embedded systems to full-stack applications, I bring a unique multidisciplinary approach to problem-solving.
+                </p>
+                <div class="btn-container">
+                    <a href="#" onclick="showPage('cv')" class="btn btn-primary">Contact Me</a>
+                    <a href="#" onclick="showPage('projects')" class="btn btn-secondary">View Projects</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page">
+            <h2 class="section-title">About Me</h2>
+            
+            <div class="card">
+                <h3>Who Am I?</h3>
+                <p>I'm Engineer Leshan Sadera, an electrical engineer with a passion for innovation and technology. My journey began with a fascination for how things work, which led me to pursue electrical engineering. Today, I'm expanding my horizons by diving deep into the world of programming and software development. I believe in continuous learning and the power of combining different disciplines to create meaningful solutions.</p>
+            </div>
+
+            <div class="card">
+                <h3>Education & Course of Study</h3>
+                <p><strong>Degree:</strong> Bachelor of Science in Electrical Engineering</p>
+                <p><strong>Focus Areas:</strong> Power Systems, Electronics, Control Systems, Digital Signal Processing</p>
+                <p><strong>Additional Training:</strong> Self-taught programmer currently mastering Python, JavaScript, HTML/CSS, C++, and various frameworks and technologies</p>
+                <p><strong>Certifications:</strong> [Add your certifications here]</p>
+            </div>
+
+            <div class="card">
+                <h3>My Interests</h3>
+                <p><strong>⚽ Football:</strong> When I'm not coding or working on engineering projects, you'll find me on the football field or watching matches. Football teaches me teamwork, strategy, and perseverance—skills that translate perfectly into my professional life.</p>
+                <p><strong>💻 Coding:</strong> Programming has become more than just a skill for me; it's a creative outlet. I love the challenge of solving complex problems and building applications that make a difference. From web development to automation scripts, I'm always working on something new.</p>
+            </div>
+
+            <div class="card">
+                <h3>Career Goals</h3>
+                <p><strong>Primary Goal:</strong> To become a leading <strong>Telecommunication Engineer</strong>, specializing in the design, implementation, and optimization of modern communication systems.</p>
+                <p>I envision myself working on cutting-edge telecommunications infrastructure, including 5G networks, fiber optics, satellite communications, and IoT connectivity. My unique combination of electrical engineering expertise and programming skills positions me perfectly to innovate in this rapidly evolving field. I aim to contribute to projects that enhance global connectivity and bridge the digital divide.</p>
+            </div>
+        </div>
+
+        <!-- SKILLS PAGE -->
+        <div id="skills" class="page">
+            <h2 class="section-title">My Skills</h2>
+            
+            <div class="skills-grid">
+                <div class="card skill-category">
+                    <h4>Technical Skills</h4>
+                    <ul class="skill-list">
+                        <li>Circuit Design & Analysis</li>
+                        <li>Power Systems Engineering</li>
+                        <li>Embedded Systems (Arduino, Raspberry Pi)</li>
+                        <li>PCB Design (Eagle, KiCad)</li>
+                        <li>MATLAB & Simulink</li>
+                        <li>Python Programming</li>
+                        <li>JavaScript (ES6+)</li>
+                        <li>HTML5 & CSS3</li>
+                        <li>C/C++ Programming</li>
+                        <li>React.js Framework</li>
+                        <li>Git & Version Control</li>
+                        <li>SQL & Database Management</li>
+                        <li>AutoCAD Electrical</li>
+                        <li>PLC Programming</li>
+                        <li>Telecommunications Systems</li>
+                    </ul>
+                </div>
+
+                <div class="card skill-category">
+                    <h4>Soft Skills</h4>
+                    <ul class="skill-list">
+                        <li>Problem Solving</li>
+                        <li>Critical Thinking</li>
+                        <li>Team Collaboration</li>
+                        <li>Project Management</li>
+                        <li>Effective Communication</li>
+                        <li>Time Management</li>
+                        <li>Adaptability</li>
+                        <li>Leadership</li>
+                        <li>Attention to Detail</li>
+                        <li>Creative Thinking</li>
+                        <li>Self-Motivation</li>
+                        <li>Quick Learning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECTS PAGE -->
+        <div id="projects" class="page">
+            <h2 class="section-title">My Projects</h2>
+            
+            <div class="project-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-img">Project Image 1</div>
+                    <div class="project-content">
+                        <h3>Project Title 1</h3>
+                        <p>Brief description of your project goes here. Explain what it does, what problem it solves, and what makes it unique.</p>
+                        <div class="project-tools">
+                            <span class="tool-tag">Tool 1</span>
+                            <span class="tool-tag">Tool 2</span>
+                            <span class="tool-tag">Tool 3</span>
+                        </div>
+                        <a href="https://github.com/yourusername" class="btn btn-primary" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-img">Project Image 2</div>
+                    <div class="project-content">
+                        <h3>Project Title 2</h3>
+                        <p>Brief description of your project goes here. Explain what it does, what problem it solves, and what makes it unique.</p>
+                        <div class="project-tools">
+                            <span class="tool-tag">Tool 1</span>
+                            <span class="tool-tag">Tool 2</span>
+                            <span class="tool-tag">Tool 3</span>
+                        </div>
+                        <a href="https://github.com/yourusername" class="btn btn-primary" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-img">Project Image 3</div>
+                    <div class="project-content">
+                        <h3>Project Title 3</h3>
+                        <p>Brief description of your project goes here. Explain what it does, what problem it solves, and what makes it unique.</p>
+                        <div class="project-tools">
+                            <span class="tool-tag">Tool 1</span>
+                            <span class="tool-tag">Tool 2</span>
+                            <span class="tool-tag">Tool 3</span>
+                        </div>
+                        <a href="https://github.com/yourusername" class="btn btn-primary" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-img">Project Image 4</div>
+                    <div class="project-content">
+                        <h3>Project Title 4</h3>
+                        <p>Brief description of your project goes here. Explain what it does, what problem it solves, and what makes it unique.</p>
+                        <div class="project-tools">
+                            <span class="tool-tag">Tool 1</span>
+                            <span class="tool-tag">Tool 2</span>
+                            <span class="tool-tag">Tool 3</span>
+                        </div>
+                        <a href="https://github.com/yourusername" class="btn btn-primary" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CV PAGE -->
+        <div id="cv" class="page">
+            <h2 class="section-title">Curriculum Vitae</h2>
+            
+            <div class="card">
+                <h3>Education Background</h3>
+                <p><strong>Bachelor of Science in Electrical Engineering</strong></p>
+                <p>[University Name] | [Graduation Year]</p>
+                <p>GPA: [Your GPA]</p>
+                <br>
+                <p><strong>High School Diploma</strong></p>
+                <p>[School Name] | [Graduation Year]</p>
+            </div>
+
+            <div class="card">
+                <h3>Contact Information</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <div>
+                            <strong>Email</strong>
+                            <p>leshan.sadera@email.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>+254 XXX XXX XXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <div>
+                            <strong>Location</strong>
+                            <p>Nairobi, Kenya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Download CV</h3>
+                <p>Get a complete copy of my curriculum vitae in PDF format</p>
+                <button class="btn btn-primary" onclick="alert('CV download functionality - Please add your CV PDF link here')">Download CV (PDF)</button>
+            </div>
+
+            <div class="card">
+                <h3>Connect With Me</h3>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/yourprofile" class="social-icon" target="_blank" title="LinkedIn">in</a>
+                    <a href="https://github.com/yourusername" class="social-icon" target="_blank" title="GitHub">GH</a>
+                    <a href="https://twitter.com/yourhandle" class="social-icon" target="_blank" title="Twitter">𝕏</a>
+                    <a href="https://instagram.com/yourhandle" class="social-icon" target="_blank" title="Instagram">IG</a>
+                    <a href="mailto:leshan.sadera@email.com" class="social-icon" title="Email">✉</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- GALLERY PAGE -->
+        <div id="gallery" class="page">
+            <h2 class="section-title">Gallery</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">A collection of my work, achievements, and memorable moments</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">Image 1</div>
+                <div class="gallery-item">Image 2</div>
+                <div class="gallery-item">Image 3</div>
+                <div class="gallery-item">Image 4</div>
+                <div class="gallery-item">Image 5</div>
+                <div class="gallery-item">Image 6</div>
+                <div class="gallery-item">Image 7</div>
+                <div class="gallery-item">Image 8</div>
+                <div class="gallery-item">Image 9</div>
+            </div>
+        </div>
+
+        <!-- VIDEOS PAGE -->
+        <div id="videos" class="page">
+            <h2 class="section-title">Videos</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Project demonstrations, tutorials, and presentations</p>
+            
+            <div class="video-grid">
+                <div class="video-item">
+                    <div class="video-placeholder">▶</div>
+                    <div class="video-info">
+                        <h3>Video Title 1</h3>
+                        <p>Brief description of the video content</p>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-placeholder">▶</div>
+                    <div class="video-info">
+                        <h3>Video Title 2</h3>
+                        <p>Brief description of the video content</p>
+                    </div>
+                </div>
+                <div class="video-item">
+                    <div class="video-placeholder">▶</div>
+                    <div class="video-info">
+                        <h3>Video Title 3</h3>
+                        <p>Brief description of the video content</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://linkedin.com/in/yourprofile" class="social-icon" target="_blank">in</a>
+                <a href="https://github.com/yourusername" class="social-icon" target="_blank">GH</a>
+                <a href="https://twitter.com/yourhandle" class="social-icon" target="_blank">𝕏</a>
+                <a href="https://instagram.com/yourhandle" class="social-icon" target="_blank">IG</a>
+            </div>
+            <p style="margin-top: 1rem;">&copy; 2025 Engineer Leshan Sadera. All Rights Reserved.</p>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Built with passion using HTML, CSS & JavaScript</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if (window.innerWidth <= 768) {
+                document.getElementById('navLinks').classList.remove('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.getElementById('navLinks').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
